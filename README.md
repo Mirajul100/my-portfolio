@@ -31,7 +31,7 @@ The backend does the following:
 
 - The frontend calls `/api/projects` to render project cards dynamically.
 - The contact form posts to `/api/contact`.
-- The cursor-following robot loads the root `robot.glb` through `/robot.glb`.
+- The cursor-following robot module loads when the browser is idle and fetches `/pika-assistant.gltf`.
 - Contact submissions are rate-limited by IP and stored in a JSON Lines file named `messages.jsonl`.
 
 ## Frontend structure

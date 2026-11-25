@@ -32,47 +32,24 @@
   }
 
   /* ============ 3. HERO: TERMINAL ============ */
-  var LINES = [
-    [
-      "POST /analyze",
-      "{ url: 'youtu.be/…' }",
-      "200 OK · 412ms",
-      "summary, topics, timestamps",
-    ],
-    [
-      "POST /embed",
-      "{ text: 'chunk_0042' }",
-      "200 OK · 86ms",
-      "vector[768] stored",
-    ],
-    ["GET /health", "", "200 OK · 3ms", "models loaded: 2"],
-  ];
-  var term = $("#t"),
-    li = 0;
-  function runTerminal() {
-    var r = LINES[li++ % LINES.length];
-    var full =
-      "$ " +
-      r[0] +
-      "\n" +
-      (r[1] ? "  " + r[1] + "\n" : "") +
-      "\n→ " +
-      r[2] +
-      "\n  " +
-      r[3];
-    var i = 0;
-    (function tick() {
-      var text = full
-        .slice(0, i)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/→ (.*)/, '<span class="ok">→ $1</span>');
-      term.innerHTML = text + '<span class="cur"></span>';
-      if (i++ < full.length) setTimeout(tick, 22);
-      else setTimeout(runTerminal, 2400);
+  var term = $("#t");
+  function renderTerminal(projects, statusCode) {
+    var output = [
+      "$ GET /api/projects",
+      "HTTP " + statusCode,
+      projects.length + " projects",
+      projects
+        .map(function (project) {
+          return project.title;
+        })
+        .join(" · "),
+    ].join("\n");
+    var index = 0;
+    (function typeText() {
+      term.textContent = output.slice(0, index++);
+      if (index <= output.length) setTimeout(typeText, 22);
     })();
   }
-  runTerminal();
 
   /* ============ 4. SCROLL RAIL + ACTIVE NAV ============ */
   var rail = $("#rail");
@@ -249,13 +226,19 @@
   }
 
   fetch("/api/projects")
-    .then(function (r) {
-      if (!r.ok) throw 0;
-      return r.json();
+    .then(function (response) {
+      if (!response.ok) throw new Error("Project list is unavailable.");
+      return response.json().then(function (projects) {
+        return { projects: projects, statusCode: response.status };
+      });
     })
-    .then(render)
+    .then(function (result) {
+      render(result.projects);
+      renderTerminal(result.projects, result.statusCode);
+    })
     .catch(function () {
       render(FALLBACK);
+      term.textContent = "$ GET /api/projects\nProject data unavailable";
     });
 
   $$(".layers").forEach(function (g) {

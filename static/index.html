@@ -133,6 +133,7 @@
           <small>TOOLS / DEVOPS</small>
           <span>
               Git · GitHub . VS Code . CI/CD
+          </span>
       </div>
     </div>
   </section>
@@ -158,7 +159,6 @@
       </form>
       <div class="links">
         <a href="https://github.com/Mirajul100">GitHub ↗</a>
-        <a href="https://www.linkedin.com/feed/">LinkedIn ↗</a>
         <a href="mailto:mirajulislamanik100@gmail.com">mirajulislamanik100@gmail.com</a>
       </div>
     </div>
@@ -177,6 +177,18 @@
 </div>
 
 <script src="js/script.js"></script>
-<script type="module" src="js/robot.js"></script>
+<script type="module">
+  const loadRobot = () =>
+    import("./js/robot.js").catch((error) =>
+      console.error("Could not load the portfolio assistant.", error),
+    );
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(loadRobot, { timeout: 3000 });
+  } else {
+    window.addEventListener("load", () => window.setTimeout(loadRobot, 1000), {
+      once: true,
+    });
+  }
+</script>
 </body>
 </html>
