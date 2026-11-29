@@ -26,6 +26,16 @@ PROJECTS = [
         "image": "img/lumen_ai.png",
     },
     {
+        "title": "Diu support",
+        "flow": ['Ask Questions' , 'Get Answers' , 'Payment Support' , 'Get Support' , 'Get Help' , 'Chat Bot Support' , "Live website search"],
+        "description": "Ai-powered support system for Diu students. Ask questions and get answers, get payment support, and get help with any issues you may have. also chat bot support for Diu students. ",
+        "stack": ["Python", "FastAPI" , "Gemini" , "HTML" , "CSS" , "JavaScript" , "Tavily search" , "LangGraph" , "Pinecone vector database" , "LangChain"],
+        "metric_label": "status",
+        "metric": "in development",
+        "link": "https://github.com/Mirajul100/Agentic-Rag-Copilot",
+        "image": "img/agentic.png",
+    },
+    {
         "title": "Movie BD",
         "flow": ["Search", "Recommend", "Watchlist" , "Rate" , "Review" , "Trending" , "Watch Trailers"],
         "description": "Movie BD is a movie recommendation system that uses machine learning and natural language processing to recommend movies based on user preferences. It fetches data from TMDB and Watchmode APIs to provide accurate recommendations.",
