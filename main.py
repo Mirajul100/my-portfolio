@@ -1,15 +1,10 @@
-import json
-import time
-from collections import defaultdict
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
 
 BASE = Path(__file__).parent
-MESSAGES = BASE / "messages.jsonl"
 
 app = FastAPI(title="Mirajul Portfolio")
 
@@ -68,18 +63,7 @@ PROJECTS = [
 ]
 
 
-# ---------- Schemas ----------
-class Contact(BaseModel):
-    name: str = Field(min_length=2, max_length=80)
-    email: str = Field(pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$", max_length=120)
-    message: str = Field(min_length=10, max_length=2000)
-    website: str = ""  # honeypot: real users leave this empty
-
-
 # ---------- API ----------
-_hits: dict[str, list[float]] = defaultdict(list)
-
-
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
@@ -88,24 +72,6 @@ def health():
 @app.get("/api/projects")
 def projects():
     return PROJECTS
-
-
-@app.post("/api/contact", status_code=201)
-def contact(body: Contact, request: Request):
-    if body.website:  # bot filled the honeypot; pretend success
-        return {"ok": True}
-
-    ip = request.client.host if request.client else "unknown"
-    now = time.time()
-    _hits[ip] = [t for t in _hits[ip] if now - t < 3600]
-    if len(_hits[ip]) >= 5:
-        raise HTTPException(429, "Too many messages. Try again in an hour.")
-    _hits[ip].append(now)
-
-    record = {"time": now, **body.model_dump(exclude={"website"})}
-    with MESSAGES.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(record) + "\n")
-    return {"ok": True}
 
 
 @app.get("/pika-assistant.gltf", include_in_schema=False)

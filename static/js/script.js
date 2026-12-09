@@ -267,48 +267,7 @@
     })();
   }
 
-  /* ============ 8. CONTACT FORM ============ */
-  var form = $("#cf"),
-    status = $("#status"),
-    send = $("#send");
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    status.className = "";
-    if (!form.checkValidity()) {
-      status.className = "err";
-      status.textContent =
-        "Check your name, a valid email, and a message of at least 10 characters.";
-      return;
-    }
-    var data = Object.fromEntries(new FormData(form).entries());
-    send.disabled = true;
-    status.textContent = "Sending…";
-    fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    })
-      .then(function (r) {
-        if (r.status === 429)
-          throw new Error("Too many messages. Try again in an hour.");
-        if (!r.ok)
-          throw new Error("Couldn't send. Check the fields and try again.");
-        form.reset();
-        status.className = "good";
-        status.textContent = "Sent. I'll reply by email.";
-      })
-      .catch(function (err) {
-        status.className = "err";
-        status.textContent =
-          err.message ||
-          "Couldn't reach the server. Email me directly instead.";
-      })
-      .then(function () {
-        send.disabled = false;
-      });
-  });
-
-  /* ============ 9. COMMAND PALETTE (⌘K / Ctrl+K) ============ */
+  /* ============ 8. COMMAND PALETTE (⌘K / Ctrl+K) ============ */
   var pal = $("#pal"),
     pi = $("#pi"),
     pl = $("#pl");
