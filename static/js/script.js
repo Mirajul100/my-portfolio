@@ -13,8 +13,19 @@
     var dark = d.dataset.theme
       ? d.dataset.theme === "dark"
       : matchMedia("(prefers-color-scheme:dark)").matches;
-    d.dataset.theme = dark ? "light" : "dark";
+    var applyTheme = function () {
+      d.dataset.theme = dark ? "light" : "dark";
+    };
+    if (
+      "startViewTransition" in document &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      document.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
+    }
   });
+  document.documentElement.classList.add("motion-ready");
 
   /* ============ 2. HERO: NAME TYPING ============ */
   var typedName = $("#typed-name"),
@@ -44,6 +55,10 @@
         })
         .join(" · "),
     ].join("\n");
+    if (reduceMotion) {
+      term.textContent = output;
+      return;
+    }
     var index = 0;
     (function typeText() {
       term.textContent = output.slice(0, index++);
@@ -54,10 +69,19 @@
   /* ============ 4. SCROLL RAIL + ACTIVE NAV ============ */
   var rail = $("#rail");
   var navLinks = $$("#nav a");
+  var previousScrollY = scrollY;
+  var scrollDirection = 0;
   var navSecs = navLinks.map(function (a) {
     return $(a.getAttribute("href"));
   });
   function onScroll() {
+    var currentScrollY = scrollY;
+    if (currentScrollY !== previousScrollY) {
+      scrollDirection = currentScrollY > previousScrollY ? 1 : -1;
+    }
+    previousScrollY = currentScrollY;
+    document.documentElement.classList.toggle("scrolling-up", scrollDirection < 0);
+    document.documentElement.classList.toggle("scrolling-down", scrollDirection > 0);
     var h = document.documentElement;
     rail.style.width =
       (scrollY / Math.max(1, h.scrollHeight - innerHeight)) * 100 + "%";
@@ -78,11 +102,12 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) {
           e.target.classList.add("in");
-          io.unobserve(e.target);
+        } else if (scrollDirection < 0) {
+          e.target.classList.remove("in");
         }
       });
     },
-    { threshold: 0.16, rootMargin: "0px 0px -8% 0px" },
+    { threshold: 0, rootMargin: "0px 0px -8% 0px" },
   );
   $$(".rv").forEach(function (el) {
     io.observe(el);
@@ -186,12 +211,14 @@
       var cardObserver = new IntersectionObserver(
         function (entries) {
           entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            cardObserver.unobserve(entry.target);
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            } else if (scrollDirection < 0) {
+              entry.target.classList.remove("is-visible");
+            }
           });
         },
-        { threshold: 0.15, rootMargin: "0px 0px -4% 0px" },
+        { threshold: 0, rootMargin: "0px 0px -4% 0px" },
       );
       cards.forEach(function (card) {
         card.classList.add("scroll-reveal");
@@ -201,6 +228,8 @@
 
     cards.forEach(function (c, j) {
       c.style.setProperty("--d", j);
+      if (matchMedia("(pointer:coarse)").matches) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       c.addEventListener("pointermove", function (e) {
         var r = c.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width - 0.5,

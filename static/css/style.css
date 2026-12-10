@@ -149,6 +149,11 @@ nav a:hover {
   background: var(--ac);
   transform: translateY(-2px);
 }
+.resume:active,
+button:active,
+.contact-cta:active {
+  transform: translateY(0) scale(0.97);
+}
 button {
   font-size: 12px;
   background: var(--card);
@@ -156,6 +161,10 @@ button {
   border-radius: 6px;
   padding: 6px 10px;
   cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    transform 0.2s;
 }
 button:hover {
   border-color: var(--ac);
@@ -215,6 +224,17 @@ section {
 /* ============ 4. HERO ============ */
 .hero {
   padding-top: 96px;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.scrolling-down .hero {
+  opacity: 0;
+  transform: translateY(-34px) scale(0.99);
+}
+html.scrolling-up .hero {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 h1 {
   font-size: clamp(48px, 13vw, 150px);
@@ -426,6 +446,9 @@ h1 em {
   gap: 36px;
   width: max-content;
   animation: mq 26s linear infinite;
+}
+.mq:hover div {
+  animation-play-state: paused;
 }
 .mq span::after {
   content: "✦";
@@ -644,6 +667,7 @@ footer {
 }
 #pal.open {
   display: flex;
+  animation: backdrop-in 0.22s ease-out both;
 }
 #pal > div {
   width: min(440px, 92vw);
@@ -651,6 +675,9 @@ footer {
   border: 1px solid var(--line);
   border-radius: 12px;
   overflow: hidden;
+}
+#pal.open > div {
+  animation: palette-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 #pal input {
   width: 100%;
@@ -710,6 +737,16 @@ footer {
   transform: none;
   filter: none;
 }
+html.scrolling-up .rv:not(.in) {
+  opacity: 0;
+  transform: translateY(-34px) scale(0.99);
+  filter: blur(7px);
+}
+html.scrolling-down .rv:not(.in) {
+  opacity: 0;
+  transform: translateY(34px) scale(0.99);
+  filter: blur(7px);
+}
 .rv .lbl::after {
   transform: scaleX(0);
   transform-origin: left;
@@ -718,32 +755,126 @@ footer {
 .rv.in .lbl::after {
   transform: none;
 }
+.hero .lbl,
+.hero h1,
+.hero .lead,
+.hero .term {
+  will-change: opacity, transform;
+}
+.motion-ready .hero .lbl {
+  animation: hero-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+.motion-ready .hero h1 {
+  animation: hero-enter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+.motion-ready .hero .lead {
+  animation: hero-enter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+.motion-ready .hero .term {
+  animation: terminal-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+}
+.rv .layer {
+  opacity: 0;
+  translate: 0 24px;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 120ms + 100ms);
+}
 .rv.in .layer {
-  animation: up2 0.7s backwards;
-  animation-delay: calc(var(--d, 0) * 150ms + 180ms);
+  opacity: 1;
+  translate: 0 0;
+}
+html.scrolling-up .rv:not(.in) .layer {
+  opacity: 0;
+  translate: 0 -24px;
+  transition-delay: 0ms;
+}
+html.scrolling-down .rv:not(.in) .layer {
+  opacity: 0;
+  translate: 0 24px;
+  transition-delay: 0ms;
 }
 .card.scroll-reveal {
   opacity: 0;
   transform: translateX(-72px);
+  transition:
+    opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 90ms);
 }
-.card.scroll-reveal.is-visible {
-  animation: project-left 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  animation-delay: calc(var(--d, 0) * 180ms);
+.card.scroll-reveal:nth-child(odd) {
+  transform: translateX(-72px);
 }
 .card.scroll-reveal:nth-child(even) {
   transform: translateX(72px);
 }
-.card.scroll-reveal:nth-child(even).is-visible {
-  animation-name: project-right;
+.card.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+html.scrolling-up .card.scroll-reveal:not(.is-visible):nth-child(odd) {
+  opacity: 0;
+  transform: translateX(-72px);
+  transition-delay: 0ms;
+}
+html.scrolling-up .card.scroll-reveal:not(.is-visible):nth-child(even) {
+  opacity: 0;
+  transform: translateX(72px);
+  transition-delay: 0ms;
+}
+html.scrolling-down .card.scroll-reveal:not(.is-visible):nth-child(odd) {
+  opacity: 0;
+  transform: translateX(-72px);
+  transition-delay: 0ms;
+}
+html.scrolling-down .card.scroll-reveal:not(.is-visible):nth-child(even) {
+  opacity: 0;
+  transform: translateX(72px);
+  transition-delay: 0ms;
+}
+html.scrolling-up .card.scroll-reveal {
+  transition-delay: 0ms;
+}
+.rv .about p,
+.rv .me > div {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 100ms + 100ms);
 }
 .rv.in .about p,
 .rv.in .me > div {
-  animation: up2 0.75s backwards;
-  animation-delay: calc(var(--d, 0) * 140ms + 160ms);
+  opacity: 1;
+  transform: none;
 }
 .rv.in .about p:nth-child(2),
 .rv.in .me > div:nth-child(2) {
-  animation-delay: 300ms;
+  transition-delay: 200ms;
+}
+html.scrolling-up .rv:not(.in) .about p,
+html.scrolling-up .rv:not(.in) .me > div {
+  opacity: 0;
+  transform: translateY(-24px);
+  transition-delay: 0ms;
+}
+html.scrolling-down .rv:not(.in) .about p,
+html.scrolling-down .rv:not(.in) .me > div {
+  opacity: 0;
+  transform: translateY(24px);
+  transition-delay: 0ms;
+}
+html.scrolling-up .rv .layer,
+html.scrolling-up .rv .about p,
+html.scrolling-up .rv .me > div {
+  transition-delay: 0ms;
+}
+html.scrolling-up .ph::before,
+html.scrolling-up .ph > span,
+html.scrolling-up .mq div {
+  animation-direction: reverse;
 }
 .ch {
   display: inline-block;
@@ -762,6 +893,44 @@ footer {
   from {
     opacity: 0;
     transform: translateY(24px);
+  }
+}
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes terminal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 @keyframes project-left {
@@ -948,6 +1117,20 @@ footer {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+  .rv .layer,
+  .rv .about p,
+  .rv .me > div {
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+  .hero .lbl,
+  .hero h1,
+  .hero .lead,
+  .hero .term {
+    opacity: 1;
+    transform: none;
   }
   .glow {
     display: none;

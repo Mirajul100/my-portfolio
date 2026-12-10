@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "skills": {
+    "after-effects": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/after-effects/SKILL.md",
+      "computedHash": "c865a21260ebc2d77669ba208463ce55744bc758bae05f0fab64935130b760cc"
+    },
+    "animation-principles": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/animation-principles/SKILL.md",
+      "computedHash": "990ba070f58cfeed6bff4cb587658be48d312328419e97d62bb7aef0a9401ac7"
+    },
+    "beat-sync-editing": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/beat-sync-editing/SKILL.md",
+      "computedHash": "c445478997e13beb3496dae7f3470b7ee914653237458c6e184973d641721a64"
+    },
+    "color-motion": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/color-motion/SKILL.md",
+      "computedHash": "41c4e00c7ca80b08f9150080db3b53677ba3abeb96a821597f8c86cf863562fc"
+    },
+    "logo-animation": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/logo-animation/SKILL.md",
+      "computedHash": "d5fb91b7a2267832d4df0bd0b68961c39c8920bc0e73e0d5076a33d0c7a83ea6"
+    },
+    "motion-art-direction": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/motion-art-direction/SKILL.md",
+      "computedHash": "2b6581fe79ce996a5b84dbff212e744ac6ccc4713e31d197332acb312d43e57c"
+    },
+    "motion-background": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/motion-background/SKILL.md",
+      "computedHash": "2bb32c87f494ac49c50d6ea6bef43084d189448788693425393980e3eb8f127a"
+    },
+    "remotion-video": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-video/SKILL.md",
+      "computedHash": "42ddbdd093972570f13e014a1c26d369b9f612c07de2b14dcc3c6ee9909a2444"
+    },
+    "shot-composition": {
+      "source": "iart-ai/motion-design-skills",
+      "sourceType": "github",
+      "skillPath": "skills/shot-composition/SKILL.md",
+      "computedHash": "97e9c123dcb85dfb7264b9b42c53a6d3294d5da6e37ce1dc210434c6a296248c"
+    }
+  }
+}

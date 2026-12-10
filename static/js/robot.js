@@ -287,6 +287,8 @@ function initializeRobot() {
       const elapsed = clock.elapsedTime;
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
+      const scrollDirection =
+        document.documentElement.classList.contains("scrolling-up") ? -1 : 1;
 
       if (active) {
         const side = pointer.x > window.innerWidth - width - 32 ? -1 : 1;
@@ -323,10 +325,10 @@ function initializeRobot() {
         robot.rotation.x += (-lookY - robot.rotation.x) * 0.4;
         if (!reducedMotion.matches) {
           robot.rotation.y += 0.002;
-          robot.position.y = Math.sin(elapsed * 1.3) * 0.055;
+          robot.position.y = Math.sin(elapsed * 1.3 * scrollDirection) * 0.055;
         }
       } else if (!finePointer.matches && !reducedMotion.matches) {
-        robot.position.y = Math.sin(elapsed * 1.3) * 0.055;
+        robot.position.y = Math.sin(elapsed * 1.3 * scrollDirection) * 0.055;
       }
 
       if (robot.userData.mixer) robot.userData.mixer.update(delta);
